@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7113
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.stonemasonryworkshopcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7113")
+  (:iri-base "https://itonami.cloud/ns/stonemasonry-workshop-coordination#")
+
+  (class :stonemasonry-workshop-coordination/WorkshopCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:stonemasonry-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :stonemasonry-workshop-coordination/entityId)
+    (:required [:stonemasonry-workshop-coordination/entityId :stonemasonry-workshop-coordination/crewName :stonemasonry-workshop-coordination/memberCount :stonemasonry-workshop-coordination/certificationLevel :stonemasonry-workshop-coordination/activeStatus :stonemasonry-workshop-coordination/lastActiveDate])
+    (:invariant "Every high-stakes, safety-relevant decision must route through the governor before execution; no automated action may bypass the :govern sta")
+    (:meaning "Primary coordination agent implementing the itonami actor pattern (ADR-2607121000) with state-graph lifecycle: intake → advise → govern → de"))
+
+  (class :stonemasonry-workshop-coordination/StoneMaterial
+    (:extends [:kotoba/Resource])
+    (:implements [:stonemasonry-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :stonemasonry-workshop-coordination/entityId)
+    (:required [:stonemasonry-workshop-coordination/entityId :stonemasonry-workshop-coordination/materialType :stonemasonry-workshop-coordination/volumeCubicMeters :stonemasonry-workshop-coordination/quarryOrigin :stonemasonry-workshop-coordination/procurementApproved :stonemasonry-workshop-coordination/arrivalTimestamp])
+    (:invariant "Advisor recommendations are advisory only and never directly execute actions; all proposals must pass governor review before becoming decisi")
+    (:meaning "Advisory agent that proposes crew scheduling, procurement, and work-record actions based on workshop state and ISCO-08 7113 competency requi"))
+
+  (class :stonemasonry-workshop-coordination/WorkRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:stonemasonry-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :stonemasonry-workshop-coordination/entityId)
+    (:required [:stonemasonry-workshop-coordination/entityId :stonemasonry-workshop-coordination/taskDescription :stonemasonry-workshop-coordination/durationMinutes :stonemasonry-workshop-coordination/safetyIncidentFlag :stonemasonry-workshop-coordination/startedAt :stonemasonry-workshop-coordination/completedAt])
+    (:invariant "The governor operates independently of the advisor and actor; it cannot be overridden or bypassed by any other agent in the state graph.")
+    (:meaning "Independent governance agent that gates all high-stakes decisions, enforcing safety thresholds, audit-ledger immutability, and human-review"))
+
+  (class :stonemasonry-workshop-coordination/ProcurementProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:stonemasonry-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :stonemasonry-workshop-coordination/entityId)
+    (:required [:stonemasonry-workshop-coordination/entityId :stonemasonry-workshop-coordination/proposedSupplier :stonemasonry-workshop-coordination/estimatedCost :stonemasonry-workshop-coordination/urgencyLevel :stonemasonry-workshop-coordination/governorApproved :stonemasonry-workshop-coordination/submittedAt])
+    (:invariant "Once written, an audit-ledger entry is append-only and cannot be modified or deleted; every entry must carry a timestamp and reviewer identi")
+    (:meaning "Immutable record of all governor decisions, safety observations, and procurement approvals, ensuring traceability for craft preservation and"))
+
+  (class :stonemasonry-workshop-coordination/SafetyObservation
+    (:extends [:kotoba/Resource])
+    (:implements [:stonemasonry-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :stonemasonry-workshop-coordination/entityId)
+    (:required [:stonemasonry-workshop-coordination/entityId :stonemasonry-workshop-coordination/hazardType :stonemasonry-workshop-coordination/severityScore :stonemasonry-workshop-coordination/requiresHumanReview :stonemasonry-workshop-coordination/observedAt :stonemasonry-workshop-coordination/resolvedAt])
+    (:invariant "A procurement proposal cannot reach the governor state unless it passes all pre-gate validations including cost ceiling and supplier certifi")
+    (:meaning "S-form gate that validates stone-materials procurement proposals against budget limits, supplier certification, and safety compliance before"))
+
+  (class :stonemasonry-workshop-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:stonemasonry-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :stonemasonry-workshop-coordination/entityId)
+    (:required [:stonemasonry-workshop-coordination/entityId :stonemasonry-workshop-coordination/decisionType :stonemasonry-workshop-coordination/rationale :stonemasonry-workshop-coordination/automatedRecommendation :stonemasonry-workshop-coordination/decidedAt :stonemasonry-workshop-coordination/reviewerId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit-ledger entry recording a governor decision on a high-stakes stonemasonry coordination action."))
+
+  (relation :stonemasonry-workshop-coordination/assignedToCrew
+    (:from :stonemasonry-workshop-coordination/WorkRecord)
+    (:to :stonemasonry-workshop-coordination/WorkshopCrew)
+    (:foreign-key :stonemasonry-workshop-coordination/entityId))
+
+  (relation :stonemasonry-workshop-coordination/procuresMaterial
+    (:from :stonemasonry-workshop-coordination/ProcurementProposal)
+    (:to :stonemasonry-workshop-coordination/StoneMaterial)
+    (:foreign-key :stonemasonry-workshop-coordination/entityId))
+
+  (relation :stonemasonry-workshop-coordination/observedDuringWork
+    (:from :stonemasonry-workshop-coordination/SafetyObservation)
+    (:to :stonemasonry-workshop-coordination/WorkRecord)
+    (:foreign-key :stonemasonry-workshop-coordination/entityId))
+
+  (relation :stonemasonry-workshop-coordination/governedByDecision
+    (:from :stonemasonry-workshop-coordination/ProcurementProposal)
+    (:to :stonemasonry-workshop-coordination/GovernorDecision)
+    (:foreign-key :stonemasonry-workshop-coordination/entityId))
+
+  (relation :stonemasonry-workshop-coordination/crewAssignedToMaterial
+    (:from :stonemasonry-workshop-coordination/WorkshopCrew)
+    (:to :stonemasonry-workshop-coordination/StoneMaterial)
+    (:foreign-key :stonemasonry-workshop-coordination/entityId))
+
+  (action :stonemasonry-workshop-coordination/register-workshop-crew
+    (:target :stonemasonry-workshop-coordination/WorkshopCrew)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new stonemasonry crew with certification details and activates scheduling eligibility."))
+
+  (action :stonemasonry-workshop-coordination/submit-procurement-proposal
+    (:target :stonemasonry-workshop-coordination/ProcurementProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a stone-materials procurement proposal for governor review under the itonami actor pattern."))
+
+  (action :stonemasonry-workshop-coordination/log-safety-observation
+    (:target :stonemasonry-workshop-coordination/SafetyObservation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a safety hazard or observation during stonemasonry operations, triggering governor escalation if severity exceeds threshold."))
+
+  (action :stonemasonry-workshop-coordination/approve-governor-decision
+    (:target :stonemasonry-workshop-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a human governor approval or rejection on a pending coordination action, ensuring audit-ledger immutability."))
+
+  (action :stonemasonry-workshop-coordination/complete-work-record
+    (:target :stonemasonry-workshop-coordination/WorkRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes a stonemasonry work session record with completion timestamp and safety incident flag."))
+
+)
