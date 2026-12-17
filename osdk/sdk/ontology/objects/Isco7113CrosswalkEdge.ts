@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkRecord } from './WorkRecord.js';
-import type { StoneMaterial } from './StoneMaterial.js';
+import type { Isco7113ConceptNode } from './Isco7113ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WorkshopCrew {
+export namespace Isco7113CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeStatus'
-    | 'certificationLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'crewName'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastActiveDate'
-    | 'memberCount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly materialAssignments: StoneMaterial.ObjectSet;
-    readonly workRecords: $SingleLinkAccessor<WorkRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7113ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'ConceptNodeId'
      */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,21 +58,15 @@ export namespace WorkshopCrew {
     /**
      *   property status: active
      *
-     *   display name: 'CrewName'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly crewName: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,15 +82,33 @@ export namespace WorkshopCrew {
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveDate'
+     *   display name: 'MappingRelation'
      */
-    readonly lastActiveDate: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace WorkshopCrew {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WorkshopCrew, WorkshopCrew.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7113CrosswalkEdge, Isco7113CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkshopCrew.Props = keyof WorkshopCrew.Props,
-  > = $Osdk.Instance<WorkshopCrew, OPTIONS, K>;
+    K extends keyof Isco7113CrosswalkEdge.Props = keyof Isco7113CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7113CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkshopCrew.Props = keyof WorkshopCrew.Props,
+    K extends keyof Isco7113CrosswalkEdge.Props = keyof Isco7113CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WorkshopCrew extends $ObjectTypeDefinition {
+export interface Isco7113CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WorkshopCrew';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7113CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WorkshopCrew.ObjectSet;
-    props: WorkshopCrew.Props;
-    linksType: WorkshopCrew.Links;
-    strictProps: WorkshopCrew.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'WorkshopCrew';
-    description: 'A registered crew of stonemasons, stone cutters, splitters, or carvers assigned to workshop operations.';
-    displayName: 'Workshop Crew';
+    objectSet: Isco7113CrosswalkEdge.ObjectSet;
+    props: Isco7113CrosswalkEdge.Props;
+    linksType: Isco7113CrosswalkEdge.Links;
+    strictProps: Isco7113CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7113CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7113 concepts to external registries.';
+    displayName: 'ISCO-7113 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface WorkshopCrew extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      materialAssignments: $ObjectMetadata.Link<StoneMaterial, true>;
-      workRecords: $ObjectMetadata.Link<WorkRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco7113ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'ConceptNodeId'
        */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,21 +193,15 @@ export interface WorkshopCrew extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrewName'
+       *   display name: 'CrosswalkEdgeId'
        */
-      crewName: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +217,33 @@ export interface WorkshopCrew extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveDate'
+       *   display name: 'MappingRelation'
        */
-      lastActiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberCount'
+       *   display name: 'OntologyVerificationState'
        */
-      memberCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface WorkshopCrew extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WorkshopCrew';
+    rid: 'ri.Isco7113CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WorkshopCrew = {
+export const Isco7113CrosswalkEdge = {
   type: 'object',
-  apiName: 'WorkshopCrew',
+  apiName: 'Isco7113CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WorkshopCrew',
+    rid: 'ri.Isco7113CrosswalkEdge',
   },
-} satisfies WorkshopCrew & { internalDoNotUseMetadata: { rid: string } } as WorkshopCrew;
+} satisfies Isco7113CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7113CrosswalkEdge;

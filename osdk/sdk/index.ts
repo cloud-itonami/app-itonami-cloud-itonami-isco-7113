@@ -1,22 +1,16 @@
-export {
-  approveGovernorDecision,
-  completeWorkRecord,
-  logSafetyObservation,
-  registerWorkshopCrew,
-  submitProcurementProposal,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  GovernorDecision,
-  ProcurementProposal,
-  SafetyObservation,
-  StoneMaterial,
-  WorkRecord,
-  WorkshopCrew,
+  RepositoryAnchor,
+  Isco7113ConceptNode,
+  Isco7113CrosswalkEdge,
+  Isco7113Receipt,
+  Isco7113SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
